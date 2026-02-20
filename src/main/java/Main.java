@@ -39,28 +39,19 @@ public class Main {
                 }
             }
 
-            IO.println(movieList.size());
 
-            // Skriver ut alla filmer
-//            for (Movie movie : movieList) {
-//                System.out.println(movie);
-//            }
+            MovieQuery movieQuery = new MovieQuery();
 
+            System.out.println("Amount of movies: "+movieQuery.howManyMovies(movieList));
+            System.out.println("Length of longest movie: "+ movieQuery.lengthOfLongestMovie(movieList));
+            System.out.println("Amount of unique genres: "+movieQuery.howManyUniqueGenres(movieList));
+            System.out.println("Actors in highest rated movie: "+movieQuery.actorsInHighestRatedMovie(movieList));
+            System.out.println("Movie with fewest actors: "+movieQuery.movieWithTheFewestActorsListed(movieList));
+//            System.out.println("Amount of unique languages: "+movieQuery.allUniqueLanguages(movieList));
+//            System.out.println("Has doublette titles: "+movieQuery.anyDoubletteTitles(movieList));
+//            System.out.println("Amount of actors in more movies: "+movieQuery.amountOfActorsInMoreThanOneMovie(movieList));
+//            System.out.println("Actor in the most movies: "+movieQuery.actorInTheMostMovies(movieList));
 
-
-            //Här gör du anrop till alla dina funktioner som ska skriva ut svaren på frågorna som
-            //efterfrågas i uppgiften
-/*
-            System.out.println("Amount of movies: "+sm.howManyMovies(movieList));
-            System.out.println("Length of longest movie: "+ sm.lengthOfLongestMovie(movieList));
-            System.out.println("Amount of unique genres "+sm.howManyUniqueGenres(movieList));
-            System.out.println("Actors in highest rated movie "+sm.actorsInHighestRatedMovie(movieList));
-            System.out.println("Movie with fewest actors "+sm.movieWithTheFewestActorsListed(movieList));
-            System.out.println("Amount of unique languages: "+sm.allUniqueLanguages(movieList));
-            System.out.println("Has doublette titles: "+sm.anyDoubletteTitles(movieList));
-            System.out.println("Amount of actors in more movies "+sm.amountOfActorsInMoreThanOneMovie(movieList));
-            System.out.println("Actor in the most movies: "+sm.actorInTheMostMovies(movieList));
-*/
 
         } catch (Exception e) {
             e.printStackTrace();
