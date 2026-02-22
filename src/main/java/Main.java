@@ -20,11 +20,11 @@ public class Main {
             e.printStackTrace();
         }
 
-        String username = propertiesFile.getProperty("username");
-        String password = propertiesFile.getProperty("password");
-        String cluster = propertiesFile.getProperty("cluster");
+        final String username = propertiesFile.getProperty("username");
+        final String password = propertiesFile.getProperty("password");
+        final String cluster = propertiesFile.getProperty("cluster");
 
-        String uri = "mongodb+srv://" + username + ":" + password + "@" + cluster + ".mongodb.net/?retryWrites=true&w=majority";
+        final String uri = "mongodb+srv://" + username + ":" + password + "@" + cluster + ".mongodb.net/?retryWrites=true&w=majority";
 
         try (MongoClient mongoClient = MongoClients.create(uri)) {
             MongoDatabase database = mongoClient.getDatabase("sample_mflix");
@@ -40,17 +40,22 @@ public class Main {
             }
 
 
-            MovieQuery movieQuery = new MovieQuery();
+            final MovieQuery movieQuery = new MovieQuery();
 
-            System.out.println("Amount of movies: "+movieQuery.howManyMovies(movieList));
-            System.out.println("Length of longest movie: "+ movieQuery.lengthOfLongestMovie(movieList));
-            System.out.println("Amount of unique genres: "+movieQuery.howManyUniqueGenres(movieList));
-            System.out.println("Actors in highest rated movie: "+movieQuery.actorsInHighestRatedMovie(movieList));
-            System.out.println("Movie with fewest actors: "+movieQuery.movieWithTheFewestActorsListed(movieList));
-//            System.out.println("Amount of unique languages: "+movieQuery.allUniqueLanguages(movieList));
-//            System.out.println("Has doublette titles: "+movieQuery.anyDoubletteTitles(movieList));
-//            System.out.println("Amount of actors in more movies: "+movieQuery.amountOfActorsInMoreThanOneMovie(movieList));
-//            System.out.println("Actor in the most movies: "+movieQuery.actorInTheMostMovies(movieList));
+            IO.println("Amount of movies: "+movieQuery.howManyMovies(movieList));
+            IO.println("Length of longest movie: "+ movieQuery.lengthOfLongestMovie(movieList));
+            IO.println("Amount of unique genres: "+movieQuery.howManyUniqueGenres(movieList));
+            IO.println("Actors in highest rated movie: "+movieQuery.actorsInHighestRatedMovie(movieList));
+            IO.println("Movie with fewest actors: "+movieQuery.movieWithTheFewestActorsListed(movieList));
+            IO.println("Amount of actors in more movies: "+movieQuery.amountOfActorsInMoreThanOneMovie(movieList));
+            IO.println("Actor in the most movies: "+movieQuery.actorInTheMostMovies(movieList));
+            IO.println("Amount of unique languages: "+movieQuery.allUniqueLanguages(movieList));
+            IO.println("Has doublette titles: "+movieQuery.anyDoubletteTitles(movieList));
+
+            //högre ordningens funktioner
+            IO.println("\nHögre ordningens funktioner:");
+            IO.println("Amount of unique genres: "+movieQuery.uniqueQuery(movieList, movieQuery.uniqueGenres));
+            IO.println("Amount of unique languages: "+movieQuery.uniqueQuery(movieList, movieQuery.uniqueLanguages));
 
 
         } catch (Exception e) {
